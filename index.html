@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kai Ji · 季凯</title>
+<meta name="description" content="Kai Ji is a software engineer based in Shanghai, focused on building AI applications.">
+<meta property="og:title" content="Kai Ji · 季凯">
+<meta property="og:description" content="I’m a software engineer based in Shanghai. These days, I’m all in on building AI applications.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23fbfaf6'/%3E%3Cpath fill='%2320333c' d='M3 17 31 4 22 30 15 21 27 8 12 19Z M12 20l1 8 3-5Z'/%3E%3C/svg%3E">
+<script>
+try {
+  const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = localStorage.getItem('kaiTheme') || (prefersDark ? 'dark' : 'day');
+  if (theme === 'dark') document.documentElement.classList.add('dark');
+  if (localStorage.getItem('kaiLanguage') === 'zh') document.documentElement.lang = 'zh-CN';
+} catch {}
+</script>
+<style>
+:root {
+  --paper: #fbfaf6;
+  --ink: #363633;
+  --soft: #58635e;
+  --muted: #686e69;
+  --line: #dedfd8;
+  --accent: #126383;
+  --hover: #f1f0ec;
+  --gap: clamp(22px, 2.8vw, 40px);
+  --serif: Charter, Georgia, "Noto Serif", "Songti SC", STSong, "Noto Serif CJK SC", "Times New Roman", serif;
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #191c1d;
+  --ink: #f1ede4;
+  --soft: #c2c9c6;
+  --muted: #abb5b1;
+  --line: #3a4140;
+  --accent: #94cbe0;
+  --hover: #2d3232;
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 2rem; scrollbar-gutter: stable }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--serif); -webkit-font-smoothing: antialiased }
+::selection { background: #e5cba0; color: #152832 }
+h1,h2,h3,p,figure { margin: 0 }
+a,button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
+button { cursor: pointer; font: inherit; padding: 0; border: 0; background: none }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 3px }
+a:hover,button:hover { color: var(--accent) }
+svg { flex: none; display: block }
+p { color: var(--soft); text-wrap: pretty }
+.wrapper { width: min(85.8%, 1100px); margin-inline: auto }
+header, nav, .wordmark, .preferences, .language, .entry-title, .profiles, .profiles a, footer { display: flex; align-items: center }
+header, footer, .entry-title { justify-content: space-between }
+header { padding-top: 26px; min-height: 68px }
+.wordmark { gap: 10px; font-size: 1.6875rem; line-height: 1; font-weight: bold; letter-spacing: -.025em }
+.wordmark svg { width: 35px; height: 35px; transform: translateY(-1px) }
+nav { gap: 29px; font-size: .98rem; line-height: 1; letter-spacing: .012em }
+nav a, .language button { display: inline-flex; align-items: center; min-height: 42px }
+.preferences { gap: 19px }
+.language { gap: 5px; white-space: nowrap }
+.language button[aria-pressed="true"] { color: var(--muted); cursor: default }
+.language span { font-size: .875rem; color: var(--muted) }
+.theme { display: grid; place-items: center; width: 36px; height: 36px; margin-right: -7px; border-radius: 50% }
+.theme:hover, .close:hover { background: var(--hover) }
+.dark .moon, html:not(.dark) .sun { display: none }
+.intro { padding-top: clamp(54px, 5.9vw, 78px) }
+h1,h2,h3 { font-weight: 500; line-height: 1.09; text-wrap: balance }
+h1 { font-size: clamp(3rem,5vw,4rem); letter-spacing: -.035em; margin-left: -.026em }
+.intro p { margin-top: 19px; font-size: 1.125rem; line-height: 1.76 }
+section { margin-top: clamp(50px,5.9vw,76px) }
+h2 { font-size: clamp(1.86rem,2.8vw,2.25rem); letter-spacing: -.025em }
+.experience { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--gap); margin-top: 22px }
+.picture { display: block; width: 100%; aspect-ratio: 10/7; border-radius: 7px; overflow: hidden; cursor: zoom-in; position: relative; background: var(--hover) }
+.picture::after { content:""; position: absolute; inset: 0; border: 1px solid #12202d12; border-radius: inherit; pointer-events: none }
+.picture img { display: block; width: 100%; height: 100%; object-fit: cover }
+.dark .picture img { filter: brightness(.88) }
+.entry-title { margin: 22px 0 9px; gap: 10px; flex-wrap: wrap; align-items: baseline; row-gap: 4px }
+h3 { font-size: clamp(1.375rem,2vw,1.53rem); letter-spacing: -.021em }
+.period { font-size: .94rem; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; letter-spacing: -.015em }
+article p { line-height: 1.58 }
+#links { margin-top: clamp(48px, 5.6vw, 74px) }
+.profiles { flex-wrap: wrap; margin-top: 15px; gap: 5px 36px; list-style: none; padding: 0 }
+.profiles a { gap: 10px; min-height: 44px; font-size: 1.125rem }
+.profiles a:hover span, nav a:hover { text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px }
+.profiles svg { width: 20px; height: 20px; fill: currentColor }
+footer { padding-block: 23px 30px; border-top: 1px solid var(--line); margin-top: 59px; gap: 12px; font-size: .94rem; color: var(--muted) }
+time { font-variant-numeric: tabular-nums lining-nums }
+dialog { width: min(88vw, 840px, 110vh); max-width: none; border: 0; background: none; padding: 0; color: #fff; overflow: visible; margin: auto }
+dialog::backdrop { background: rgb(12 19 24 / 86%); backdrop-filter: blur(4px) }
+html:has(dialog[open]) { overflow: hidden }
+dialog img { display: block; width: 100%; height: auto; max-height: 74svh; object-fit: contain; border-radius: 7px }
+figcaption { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 1.12rem }
+.close { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: #fff }
+.close:hover { color: white; background: #ffffff24 }
+:root[lang=zh-CN] { --serif: Charter, Georgia, "Songti SC", STSong, "Noto Serif CJK SC", serif }
+:root[lang=zh-CN] :is(h1,h2,h3) { letter-spacing: .005em; font-weight: 600 }
+:root[lang=zh-CN] h1 { font-size: clamp(2.6rem,4.6vw,3.65rem) }
+:root[lang=zh-CN] article p { line-height: 1.78 }
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior: smooth }
+  body { transition: background-color .25s, color .2s }
+  .picture img, .wordmark svg { transition: transform .38s cubic-bezier(.2,.7,.25,1) }
+  .wordmark:hover svg { transform: translate(2px,-3px) rotate(-6deg) }
+  @media (hover:hover) { .picture:hover img { transform: scale(1.035) } }
+}
+@media (max-width:1240px) {
+  .wrapper { width: 90% }
+  .entry-title { display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 6px }
+  .period { font-size: .91rem }
+}
+@media (max-width:880px) {
+  .wrapper { width: 91% }
+  .entry-title h3 { font-size: 1.3rem }
+  nav { gap: 20px }
+}
+@media (max-width:760px) {
+  .wrapper { width: min(89%,560px) }
+  header { min-height: 60px; padding-top: 16px }
+  nav { gap: 17px; font-size: .945rem }
+  .preferences { gap: 14px }
+  .wordmark { font-size: 1.46rem; gap: 7px }
+  .wordmark svg { width: 30px; height: 30px }
+  .intro { padding-top: 44px }
+  .intro p { font-size: 1.08rem; margin-top: 15px; line-height: 1.6 }
+  h1 { font-size: clamp(2.65rem,10.6vw,3.3rem); line-height: 1.09 }
+  section { margin-top: 43px }
+  .experience { grid-template-columns: 1fr; gap: 36px; margin-top: 18px }
+  .picture { aspect-ratio: 3/2 }
+  .entry-title { display:flex; margin: 17px 0 6px }
+  .entry-title h3 { font-size: 1.48rem }
+  .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin-top: 13px }
+  footer { margin-top: 40px; padding: 20px 0 27px; font-size: .9rem }
+}
+@media (max-width:540px) {
+  nav > a:first-child { display: none }
+  nav, .preferences { gap: 13px }
+  .language { gap: 3px }
+  .language button { min-width: 27px }
+  .wordmark { gap: 5px }
+  .theme { width: 32px }
+  .profiles a { font-size: 1.04rem; gap: 7px }
+  .profiles svg { width: 18px }
+}
+@media (max-width:360px) {
+  .wrapper { width: 91% }
+  .wordmark { gap: 5px; font-size: 1.3rem }
+  nav, .preferences { gap: 8px; font-size: .88rem }
+  .entry-title h3 { font-size: 1.32rem }
+  .profiles { grid-template-columns: 1fr auto; gap: 5px }
+  .profiles a { font-size: 1rem }
+}
+@media (min-width:761px) {
+  @supports (grid-template-rows: subgrid) {
+    .experience { row-gap: 0 }
+    article { grid-row: span 3; display: grid; grid-template-rows: subgrid }
+    .entry-title { align-content: start }
+  }
+}
+@media (max-width:319px) {
+  nav > a { display: none }
+  .profiles { grid-template-columns: 1fr }
+}
+@media print {
+  :root.dark { --paper: #fff; --ink: #222; --soft: #444; --muted: #555 }
+  .wrapper { width: 95% }
+  nav, dialog, time { display: none }
+  .experience { grid-template-columns: repeat(3,1fr) }
+  .entry-title { display:grid }
+}
+</style>
+</head>
+<body id="top">
+<div class="wrapper">
+<header>
+  <a class="wordmark" href="#top" aria-label="Kai Ji">
+    <svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+      <path d="M1.6 16.3 33.5 2.8 22 32.2l-7-10.8L29 7.2 11.6 19.4Z"/>
+      <path d="m11.7 21 1.1 8.7 3.7-4.8-2.6-4.1-.2 5.5Z" opacity=".72"/>
+    </svg>
+    <span data-zh="季凯">Kai Ji</span>
+  </a>
+  <nav aria-label="Navigation">
+    <a href="#experience" data-zh="经历">Experience</a>
+    <a href="#links" data-zh="社交主页">Elsewhere</a>
+    <div class="preferences">
+      <div class="language" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+      <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 1 1 11 3 8 8 0 0 0 21 13Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1 data-zh="你好，我是季凯。">Hi, I’m Kai Ji.</h1>
+    <p data-zh="我是一名软件工程师，现居上海。目前正全力投入 AI 应用开发。">I’m a software engineer based in Shanghai. These days, I’m all in on building AI applications.</p>
+  </div>
+  <section id="experience" aria-labelledby="exp-title">
+    <h2 id="exp-title" data-zh="工作与教育经历">Experience.</h2>
+    <div class="experience">
+      <article>
+        <button type="button" class="picture" aria-haspopup="dialog" aria-label="Enlarge illustration of Shanghai" data-label="放大上海插画">
+          <img src="images/shanghai.webp" width="1080" height="720" alt="A ferry crossing the Huangpu River beneath the Shanghai skyline" data-alt="一艘渡轮驶过黄浦江，远处是陆家嘴的天际线">
+        </button>
+        <div class="entry-title">
+          <h3 data-zh="开利">Carrier</h3>
+          <span class="period" data-zh="即将加入">Incoming</span>
+        </div>
+        <p data-zh="我将加入上海团队，担任高级 Java 软件工程师。">I’m joining the Shanghai team as a Senior Java Software Engineer.</p>
+      </article>
+      <article>
+        <button type="button" class="picture" aria-haspopup="dialog" aria-label="Enlarge server room illustration" data-label="放大服务器机房插画">
+          <img src="images/systems.webp" width="1080" height="720" alt="Afternoon light falling across a row of servers" data-alt="午后的阳光照进机房，落在一排服务器旁">
+        </button>
+        <div class="entry-title">
+          <h3 data-zh="戴尔科技">Dell Technologies</h3>
+          <span class="period">2020–2026</span>
+        </div>
+        <p data-zh="在戴尔的六年里，我主导了分布式备份任务调度器的设计。">In my six years at Dell, I led the design of a distributed scheduler for backup jobs.</p>
+      </article>
+      <article>
+        <button type="button" class="picture" aria-haspopup="dialog" aria-label="Enlarge campus illustration" data-label="放大校园插画">
+          <img src="images/melbourne.webp" width="1080" height="720" alt="An illustrated Melbourne campus with a clock tower among the autumn trees" data-alt="墨尔本校园里的钟楼和秋日的树木">
+        </button>
+        <div class="entry-title">
+          <h3 data-zh="墨尔本大学">University of Melbourne</h3>
+          <span class="period">2018–2020</span>
+        </div>
+        <p data-zh="我在南昌大学读完软件工程本科，随后在墨尔本取得了同专业的硕士学位。">I studied software engineering at Nanchang University and earned my master’s in Melbourne.</p>
+      </article>
+    </div>
+  </section>
+  <section id="links" aria-labelledby="links-title">
+    <h2 id="links-title" data-zh="社交主页">Elsewhere.</h2>
+    <div class="profiles">
+      <a href="https://www.linkedin.com/in/kai-ji-jackson/" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM5 9h3v10H5zm1.5-5.1a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7ZM10 9h3v1.4c.45-.9 1.5-1.7 3.1-1.7 3.2 0 3.9 2 3.9 4.7V19h-3.2v-5c0-1.4-.15-2.5-1.75-2.5-1.7 0-1.85 1.3-1.85 2.6V19H10Z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://github.com/mr-betterman" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0a14 14 0 0 0-4.42 27.28c.7.13.96-.31.96-.68v-2.67c-3.91.85-4.74-1.66-4.74-1.66-.63-1.62-1.56-2.05-1.56-2.05-1.27-.87.1-.86.1-.86 1.41.1 2.15 1.45 2.15 1.45 1.25 2.15 3.28 1.53 4.08 1.17.13-.91.49-1.53.89-1.88-3.12-.35-6.4-1.55-6.4-6.92 0-1.53.55-2.78 1.45-3.76-.14-.35-.62-1.78.14-3.71 0 0 1.18-.37 3.85 1.44a13.5 13.5 0 0 1 7 0c2.67-1.81 3.85-1.44 3.85-1.44.76 1.93.28 3.36.14 3.71.9.98 1.45 2.23 1.45 3.76 0 5.38-3.29 6.56-6.42 6.91.5.44.95 1.3.95 2.62v3.89c0 .37.25.82.97.68A14 14 0 0 0 14 0Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://www.xiaohongshu.com/user/profile/5ac812a2e8ac2b71187c09ec" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><text x="12" y="15.5" text-anchor="middle" font-size="7.35" font-family="PingFang SC,Noto Sans CJK SC,sans-serif" font-weight="700" fill="var(--paper)">小红书</text></svg>
+        <span data-zh="小红书">Xiaohongshu</span>
+      </a>
+      <a href="https://x.com/Jacksonkai_" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h6.6L14 10.5 21 2h2l-8 9.8L23 22h-6.6l-6.8-8.7L2.4 22H.3l8.3-10L1 2Zm3.2 1.6 13 16.8h2.6L6.8 3.6Z" fill-rule="evenodd"/></svg>
+        <span>X (Twitter)</span>
+      </a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>© <span id="year">2026</span> Kai Ji · 季凯</span>
+  <span><span data-zh="上海">Shanghai</span> &nbsp;<time></time></span>
+</footer>
+</div>
+<dialog aria-labelledby="caption">
+  <figure>
+    <img alt="" width="1080" height="720">
+    <figcaption>
+      <span id="caption"></span>
+      <button type="button" class="close" aria-label="Close illustration" autofocus>
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </figcaption>
+  </figure>
+</dialog>
+<script>
+const root = document.documentElement;
+const themeButton = document.querySelector('.theme');
+const dialog = document.querySelector('dialog');
+const langButtons = document.querySelectorAll('[data-lang]');
+
+function remember(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+
+function syncTheme() {
+  const dark = root.classList.contains('dark');
+  themeButton.setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#191c1d' : '#fbfaf6';
+}
+themeButton.addEventListener('click', () => {
+  root.classList.toggle('dark');
+  syncTheme();
+  remember('kaiTheme', root.classList.contains('dark') ? 'dark' : 'day');
+});
+syncTheme();
+
+const phrases = [...document.querySelectorAll('[data-zh]')].map(el => [el, el.textContent]);
+const illustrations = [...document.querySelectorAll('.picture')].map(button => {
+  const img = button.querySelector('img');
+  return {button, img, label:button.getAttribute('aria-label'), alt:img.alt};
+});
+function showLanguage(code) {
+  const zh = code === 'zh';
+  root.lang = zh ? 'zh-CN' : 'en';
+  for (const [el, en] of phrases) el.textContent = zh ? el.dataset.zh : en;
+  for (const {button,img,label,alt} of illustrations) {
+    button.setAttribute('aria-label', zh ? button.dataset.label : label);
+    img.alt = zh ? img.dataset.alt : alt;
+  }
+  for (const el of langButtons) el.setAttribute('aria-pressed',String(el.dataset.lang === code));
+  document.querySelector('.wordmark').setAttribute('aria-label',zh ? '季凯' : 'Kai Ji');
+  document.querySelector('nav').setAttribute('aria-label',zh ? '导航' : 'Navigation');
+  document.querySelector('.language').setAttribute('aria-label',zh ? '语言' : 'Language');
+  themeButton.setAttribute('aria-label',zh ? '深色模式' : 'Dark mode');
+  document.querySelector('.close').setAttribute('aria-label',zh ? '关闭插画' : 'Close illustration');
+}
+langButtons.forEach(el => el.addEventListener('click', () => {
+  showLanguage(el.dataset.lang);
+  remember('kaiLanguage', el.dataset.lang);
+}));
+showLanguage(root.lang === 'zh-CN' ? 'zh' : 'en');
+
+for (const {button,img} of illustrations) {
+  button.addEventListener('click', () => {
+    const enlarged = dialog.querySelector('img');
+    enlarged.src = img.src;
+    enlarged.alt = img.alt;
+    document.querySelector('#caption').textContent = button.closest('article').querySelector('h3').textContent;
+    dialog.showModal();
+  });
+}
+document.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
+
+const clock = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const year = new Intl.DateTimeFormat('en', {timeZone:'Asia/Shanghai',year:'numeric'});
+function tick() {
+  const now = new Date();
+  const time = document.querySelector('time');
+  time.dateTime = now.toISOString();
+  time.textContent = clock.format(now);
+  document.querySelector('#year').textContent = year.format(now);
+}
+tick();
+setInterval(tick,1000);
+</script>
+</body>
+</html>
